@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Memória Matemático</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+
+    <div class="main-container">
+        <div class="title-container">
+            <h1 class="title">Jogo da Memória</h1>
+            <p id="mode-subtitle" class="subtitle">Matemático ✦ Diversão Garantida</p>
+        </div>
+
+        <!-- TELA INICIAL -->
+        <div id="initial-screen" class="screen active">
+            <div class="menu-container">
+                <button class="btn btn-primary" onclick="showScreen('local-setup-screen')">1v1 Local</button>
+                <button class="btn btn-secondary" onclick="showScreen('singleplayer-setup-screen')">Singleplayer</button>
+                <button class="btn btn-accent" onclick="showScreen('multiplayer-setup-screen')">Multiplayer</button>
+            </div>
+        </div>
+
+        <!-- SETUP 1V1 LOCAL -->
+        <div id="local-setup-screen" class="screen">
+            <div class="setup-container">
+                <div class="input-group">
+                    <label>Jogador 1:</label>
+                    <input type="text" id="p1-name-input" placeholder="Ex: Fox" maxlength="12">
+                </div>
+                <div class="input-group">
+                    <label>Jogador 2:</label>
+                    <input type="text" id="p2-name-input" placeholder="Ex: Cat" maxlength="12">
+                </div>
+                <button class="btn btn-primary" onclick="startLocalGame()">Iniciar Jogo</button>
+                <button class="btn btn-outline" style="margin-top: 10px;" onclick="showScreen('initial-screen')">Voltar</button>
+            </div>
+        </div>
+
+        <!-- SETUP SINGLEPLAYER -->
+        <div id="singleplayer-setup-screen" class="screen">
+            <div class="setup-container">
+                <div class="input-group">
+                    <label>Seu Nome:</label>
+                    <input type="text" id="sp-name-input" placeholder="Ex: Master" maxlength="12">
+                </div>
+                <div class="input-group">
+                    <label>Dificuldade:</label>
+                    <div class="difficulty-selector">
+                        <button class="diff-btn selected" onclick="selectDifficulty('easy', this)">Fácil</button>
+                        <button class="diff-btn" onclick="selectDifficulty('medium', this)">Médio</button>
+                        <button class="diff-btn" onclick="selectDifficulty('hard', this)">Difícil</button>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="startSingleplayerGame()">Iniciar Jogo</button>
+                <button class="btn btn-outline" style="margin-top: 10px;" onclick="showScreen('initial-screen')">Voltar</button>
+            </div>
+        </div>
+
+        <!-- SETUP MULTIPLAYER - PASSO 1 -->
+        <div id="multiplayer-setup-screen" class="screen">
+            <div class="setup-container">
+                <div class="input-group">
+                    <label>Seu Nome (Obrigatório):</label>
+                    <input type="text" id="mp-name-input" placeholder="Digite seu nome" maxlength="12">
+                </div>
+                <button class="btn btn-accent" onclick="mpContinue()">Continuar</button>
+                <button class="btn btn-outline" style="margin-top: 10px;" onclick="showScreen('initial-screen')">Voltar</button>
+            </div>
+        </div>
+
+        <!-- SETUP MULTIPLAYER - PASSO 2 (CONEXÃO) -->
+        <div id="multiplayer-conn-screen" class="screen">
+            <div class="menu-container">
+                <button class="btn btn-primary" onclick="mpCreateRoom()">Criar Sala</button>
+                <button class="btn btn-secondary" onclick="showMpJoinInput()">Entrar em Sala</button>
+                <button class="btn btn-accent" onclick="mpQuickMatch()">Partida Rápida</button>
+                <button class="btn btn-outline" onclick="showScreen('multiplayer-setup-screen')">Voltar</button>
+            </div>
+        </div>
+
+        <!-- SETUP MULTIPLAYER - PASSO 3 (INPUT CÓDIGO) -->
+        <div id="multiplayer-join-screen" class="screen">
+            <div class="setup-container">
+                <div class="input-group">
+                    <label>Código da Sala (6 dígitos):</label>
+                    <input type="text" id="room-code-input" placeholder="000000" maxlength="6">
+                </div>
+                <div id="join-error" style="color: #e17055; margin-bottom: 10px; display: none;"></div>
+                <button class="btn btn-secondary" onclick="mpJoinRoom()">Entrar</button>
+                <button class="btn btn-outline" style="margin-top: 10px;" onclick="showScreen('multiplayer-conn-screen')">Voltar</button>
+            </div>
+        </div>
+
+        <!-- LOBBY MULTIPLAYER -->
+        <div id="multiplayer-lobby-screen" class="screen">
+            <div class="setup-container">
+                <div id="lobby-creating">
+                    <p>Sala criada! Seu código é:</p>
+                    <div id="room-code-display" class="room-code-display">000000</div>
+                    <p class="waiting-anim">Aguardando oponente entrar</p>
+                </div>
+                <div id="lobby-searching" style="display: none;">
+                    <p class="waiting-anim" style="font-size: 1.2rem;">Procurando oponente</p>
+                </div>
+                <button class="btn btn-outline" style="margin-top: 20px;" onclick="mpCancel()">Cancelar</button>
+            </div>
+        </div>
+
+        <!-- GAME VIEW -->
+        <div id="game-view" class="screen">
+            <div class="scoreboard">
+                <div id="p1-card" class="player-card active">
+                    <div class="player-avatar">🦊</div>
+                    <div id="p1-name" class="player-name">Jogador 1</div>
+                    <div class="player-score-container">
+                        <span id="p1-score" class="score">0</span>
+                        <span id="p1-change" class="score-change"></span>
+                    </div>
+                </div>
+                <div class="vs-divider">
+                    <div class="vs-badge">VS</div>
+                </div>
+                <div id="p2-card" class="player-card">
+                    <div class="player-avatar">🐱</div>
+                    <div id="p2-name" class="player-name">Jogador 2</div>
+                    <div class="player-score-container">
+                        <span id="p2-score" class="score">0</span>
+                        <span id="p2-change" class="score-change"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-container">
+                <div class="board-wrapper">
+                    <div id="grid" class="grid"></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="reset-btn" class="btn btn-reset" onclick="handleReset()">✨ Novo Jogo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PERGUNTA -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="penalty-instruction" class="penalty-instruction"></div>
+            <div class="timer-container">
+                <div id="timer-bar" class="timer-bar"></div>
+            </div>
+            <div id="question" class="question-text"></div>
+            <div id="options" class="options-grid"></div>
+            <div id="feedback" class="feedback"></div>
+            <button id="next-penalty-btn" class="btn-modal">Clique para continuar</button>
+        </div>
+    </div>
+
+    <!-- RESULTADO FINAL -->
+    <div id="result-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <span class="trophy-icon">🏆</span>
+            <h2 id="winner-text" class="winner-text"></h2>
+            <p id="final-scores" class="final-scores"></p>
+            <button class="btn btn-reset" onclick="handleReset()">🔄 Jogar Novamente</button>
+            <button class="btn btn-outline" style="margin-top: 10px;" onclick="showScreen('initial-screen')">Menu Principal</button>
+        </div>
+    </div>
+
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

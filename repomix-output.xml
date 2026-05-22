@@ -1,0 +1,1956 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+banco-problemas.json
+index.html
+package.json
+script.js
+server.js
+style.css
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="banco-problemas.json">
+[
+  {
+    "enunciado": "Quanto é 5 + 7?",
+    "alternativas": ["10", "11", "12", "13"],
+    "respostaCorreta": 2,
+    "nivel": 1
+  },
+  {
+    "enunciado": "Quanto é 15 - 8?",
+    "alternativas": ["6", "7", "8", "9"],
+    "respostaCorreta": 1,
+    "nivel": 1
+  },
+  {
+    "enunciado": "Qual o dobro de 9?",
+    "alternativas": ["16", "18", "20", "22"],
+    "respostaCorreta": 1,
+    "nivel": 1
+  },
+  {
+    "enunciado": "Quanto é 10 + 25?",
+    "alternativas": ["30", "35", "40", "45"],
+    "respostaCorreta": 1,
+    "nivel": 1
+  },
+  {
+    "enunciado": "Quanto é 3 x 4?",
+    "alternativas": ["7", "10", "12", "14"],
+    "respostaCorreta": 2,
+    "nivel": 1
+  },
+  {
+    "enunciado": "Quanto é 12 x 3?",
+    "alternativas": ["32", "34", "36", "38"],
+    "respostaCorreta": 2,
+    "nivel": 2
+  },
+  {
+    "enunciado": "Quanto é 45 / 5?",
+    "alternativas": ["7", "8", "9", "10"],
+    "respostaCorreta": 2,
+    "nivel": 2
+  },
+  {
+    "enunciado": "Quanto é 100 - 45?",
+    "alternativas": ["45", "50", "55", "60"],
+    "respostaCorreta": 2,
+    "nivel": 2
+  },
+  {
+    "enunciado": "Quanto é 7 x 8?",
+    "alternativas": ["54", "56", "58", "60"],
+    "respostaCorreta": 1,
+    "nivel": 2
+  },
+  {
+    "enunciado": "Quanto é 14 + 19?",
+    "alternativas": ["31", "32", "33", "34"],
+    "respostaCorreta": 2,
+    "nivel": 2
+  },
+  {
+    "enunciado": "Quanto é 15 x 4?",
+    "alternativas": ["50", "60", "70", "80"],
+    "respostaCorreta": 1,
+    "nivel": 3
+  },
+  {
+    "enunciado": "Quanto é 144 / 12?",
+    "alternativas": ["10", "11", "12", "13"],
+    "respostaCorreta": 2,
+    "nivel": 3
+  },
+  {
+    "enunciado": "Quanto é 17 + 28 + 5?",
+    "alternativas": ["45", "50", "55", "60"],
+    "respostaCorreta": 1,
+    "nivel": 3
+  },
+  {
+    "enunciado": "Qual a raiz quadrada de 81?",
+    "alternativas": ["7", "8", "9", "10"],
+    "respostaCorreta": 2,
+    "nivel": 3
+  },
+  {
+    "enunciado": "Quanto é 9 x 9 - 1?",
+    "alternativas": ["79", "80", "81", "82"],
+    "respostaCorreta": 1,
+    "nivel": 3
+  }
+]
+</file>
+
+<file path="index.html">
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Memória Matemático</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+
+    <div class="main-container">
+        <div class="title-container">
+            <h1 class="title">Jogo da Memória</h1>
+            <p id="mode-subtitle" class="subtitle">Matemático ✦ Diversão Garantida</p>
+        </div>
+
+        <!-- TELA INICIAL -->
+        <div id="initial-screen" class="screen active">
+            <div class="menu-container">
+                <button class="btn btn-primary" onclick="showScreen('local-setup-screen')">1v1 Local</button>
+                <button class="btn btn-secondary" onclick="showScreen('singleplayer-setup-screen')">Singleplayer</button>
+                <button class="btn btn-accent" onclick="showScreen('multiplayer-setup-screen')">Multiplayer</button>
+            </div>
+        </div>
+
+        <!-- SETUP 1V1 LOCAL -->
+        <div id="local-setup-screen" class="screen">
+            <div class="setup-container">
+                <div class="input-group">
+                    <label>Jogador 1:</label>
+                    <input type="text" id="p1-name-input" placeholder="Ex: Fox" maxlength="12">
+                </div>
+                <div class="input-group">
+                    <label>Jogador 2:</label>
+                    <input type="text" id="p2-name-input" placeholder="Ex: Cat" maxlength="12">
+                </div>
+                <button class="btn btn-primary" onclick="startLocalGame()">Iniciar Jogo</button>
+                <button class="btn btn-outline" style="margin-top: 10px;" onclick="showScreen('initial-screen')">Voltar</button>
+            </div>
+        </div>
+
+        <!-- SETUP SINGLEPLAYER -->
+        <div id="singleplayer-setup-screen" class="screen">
+            <div class="setup-container">
+                <div class="input-group">
+                    <label>Seu Nome:</label>
+                    <input type="text" id="sp-name-input" placeholder="Ex: Master" maxlength="12">
+                </div>
+                <div class="input-group">
+                    <label>Dificuldade:</label>
+                    <div class="difficulty-selector">
+                        <button class="diff-btn selected" onclick="selectDifficulty('easy', this)">Fácil</button>
+                        <button class="diff-btn" onclick="selectDifficulty('medium', this)">Médio</button>
+                        <button class="diff-btn" onclick="selectDifficulty('hard', this)">Difícil</button>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="startSingleplayerGame()">Iniciar Jogo</button>
+                <button class="btn btn-outline" style="margin-top: 10px;" onclick="showScreen('initial-screen')">Voltar</button>
+            </div>
+        </div>
+
+        <!-- SETUP MULTIPLAYER - PASSO 1 -->
+        <div id="multiplayer-setup-screen" class="screen">
+            <div class="setup-container">
+                <div class="input-group">
+                    <label>Seu Nome (Obrigatório):</label>
+                    <input type="text" id="mp-name-input" placeholder="Digite seu nome" maxlength="12">
+                </div>
+                <button class="btn btn-accent" onclick="mpContinue()">Continuar</button>
+                <button class="btn btn-outline" style="margin-top: 10px;" onclick="showScreen('initial-screen')">Voltar</button>
+            </div>
+        </div>
+
+        <!-- SETUP MULTIPLAYER - PASSO 2 (CONEXÃO) -->
+        <div id="multiplayer-conn-screen" class="screen">
+            <div class="menu-container">
+                <button class="btn btn-primary" onclick="mpCreateRoom()">Criar Sala</button>
+                <button class="btn btn-secondary" onclick="showMpJoinInput()">Entrar em Sala</button>
+                <button class="btn btn-accent" onclick="mpQuickMatch()">Partida Rápida</button>
+                <button class="btn btn-outline" onclick="showScreen('multiplayer-setup-screen')">Voltar</button>
+            </div>
+        </div>
+
+        <!-- SETUP MULTIPLAYER - PASSO 3 (INPUT CÓDIGO) -->
+        <div id="multiplayer-join-screen" class="screen">
+            <div class="setup-container">
+                <div class="input-group">
+                    <label>Código da Sala (6 dígitos):</label>
+                    <input type="text" id="room-code-input" placeholder="000000" maxlength="6">
+                </div>
+                <div id="join-error" style="color: #e17055; margin-bottom: 10px; display: none;"></div>
+                <button class="btn btn-secondary" onclick="mpJoinRoom()">Entrar</button>
+                <button class="btn btn-outline" style="margin-top: 10px;" onclick="showScreen('multiplayer-conn-screen')">Voltar</button>
+            </div>
+        </div>
+
+        <!-- LOBBY MULTIPLAYER -->
+        <div id="multiplayer-lobby-screen" class="screen">
+            <div class="setup-container">
+                <div id="lobby-creating">
+                    <p>Sala criada! Seu código é:</p>
+                    <div id="room-code-display" class="room-code-display">000000</div>
+                    <p class="waiting-anim">Aguardando oponente entrar</p>
+                </div>
+                <div id="lobby-searching" style="display: none;">
+                    <p class="waiting-anim" style="font-size: 1.2rem;">Procurando oponente</p>
+                </div>
+                <button class="btn btn-outline" style="margin-top: 20px;" onclick="mpCancel()">Cancelar</button>
+            </div>
+        </div>
+
+        <!-- GAME VIEW -->
+        <div id="game-view" class="screen">
+            <div class="scoreboard">
+                <div id="p1-card" class="player-card active">
+                    <div class="player-avatar">🦊</div>
+                    <div id="p1-name" class="player-name">Jogador 1</div>
+                    <div class="player-score-container">
+                        <span id="p1-score" class="score">0</span>
+                        <span id="p1-change" class="score-change"></span>
+                    </div>
+                </div>
+                <div class="vs-divider">
+                    <div class="vs-badge">VS</div>
+                </div>
+                <div id="p2-card" class="player-card">
+                    <div class="player-avatar">🐱</div>
+                    <div id="p2-name" class="player-name">Jogador 2</div>
+                    <div class="player-score-container">
+                        <span id="p2-score" class="score">0</span>
+                        <span id="p2-change" class="score-change"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-container">
+                <div class="board-wrapper">
+                    <div id="grid" class="grid"></div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="reset-btn" class="btn btn-reset" onclick="handleReset()">✨ Novo Jogo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PERGUNTA -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="penalty-instruction" class="penalty-instruction"></div>
+            <div class="timer-container">
+                <div id="timer-bar" class="timer-bar"></div>
+            </div>
+            <div id="question" class="question-text"></div>
+            <div id="options" class="options-grid"></div>
+            <div id="feedback" class="feedback"></div>
+            <button id="next-penalty-btn" class="btn-modal">Clique para continuar</button>
+        </div>
+    </div>
+
+    <!-- RESULTADO FINAL -->
+    <div id="result-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <span class="trophy-icon">🏆</span>
+            <h2 id="winner-text" class="winner-text"></h2>
+            <p id="final-scores" class="final-scores"></p>
+            <button class="btn btn-reset" onclick="handleReset()">🔄 Jogar Novamente</button>
+            <button class="btn btn-outline" style="margin-top: 10px;" onclick="showScreen('initial-screen')">Menu Principal</button>
+        </div>
+    </div>
+
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "memory-game-matematico",
+  "version": "1.0.0",
+  "description": "Jogo da Memória Matemático com Multiplayer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.2",
+    "socket.io": "^4.8.3"
+  }
+}
+</file>
+
+<file path="script.js">
+// Cache DOM elements
+const $ = (id) => document.getElementById(id);
+const grid = $('grid');
+const modal = $('modal');
+const resultOverlay = $('result-overlay');
+const questionEl = $('question');
+const optionsEl = $('options');
+const timerBar = $('timer-bar');
+const feedbackEl = $('feedback');
+const nextBtn = $('next-penalty-btn');
+const instructionEl = $('penalty-instruction');
+const p1Score = $('p1-score');
+const p2Score = $('p2-score');
+const p1Change = $('p1-change');
+const p2Change = $('p2-change');
+const p1Card = $('p1-card');
+const p2Card = $('p2-card');
+const p1NameEl = $('p1-name');
+const p2NameEl = $('p2-name');
+
+const emojis = ['🍎', '🍊', '🍋', '🍇', '🍓', '🍒', '🥝', '🍌'];
+let cards = [], flippedCards = [], currentPlayer = 1, scores = [0, 0], matchedPairs = 0;
+let problems = [], usedProblems = new Set(), canFlip = true, timerInterval;
+let isPenaltyMode = false, penaltyTurn = 1, penaltyResults = [false, false];
+
+// Game State
+let gameMode = 'local'; // 'local', 'single', 'multi'
+let difficulty = 'easy';
+let playerNames = ["Jogador 1", "Jogador 2"];
+let aiMemory = new Map(); // cardIndex -> emoji
+let socket = null;
+let myPlayerNumber = 1; // 1 or 2
+let isMyTurn = true;
+let currentRoom = null;
+let isPrivateRoom = false;
+
+// Screens Management
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    $(screenId).classList.add('active');
+    resultOverlay.style.display = 'none';
+    
+    const subtitles = {
+        'initial-screen': 'Matemático ✦ Diversão Garantida',
+        'local-setup-screen': 'Modo 1v1 Local',
+        'singleplayer-setup-screen': 'Modo Singleplayer',
+        'multiplayer-setup-screen': 'Modo Multiplayer',
+        'game-view': gameMode === 'local' ? '1v1 Local' : gameMode === 'single' ? 'Contra Máquina' : 'Multiplayer Online'
+    };
+    if (subtitles[screenId]) $('mode-subtitle').textContent = subtitles[screenId];
+}
+
+function selectDifficulty(diff, btn) {
+    difficulty = diff;
+    document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+}
+
+function startLocalGame() {
+    gameMode = 'local';
+    const n1 = $('p1-name-input').value.trim();
+    const n2 = $('p2-name-input').value.trim();
+    playerNames = [n1 || "Jogador 1", n2 || "Jogador 2"];
+    p1NameEl.textContent = playerNames[0];
+    p2NameEl.textContent = playerNames[1];
+    isMyTurn = true;
+    initGame();
+    showScreen('game-view');
+}
+
+function startSingleplayerGame() {
+    gameMode = 'single';
+    const n1 = $('sp-name-input').value.trim();
+    playerNames = [n1 || "Jogador 1", "Máquina"];
+    p1NameEl.textContent = playerNames[0];
+    p2NameEl.textContent = playerNames[1];
+    isMyTurn = true;
+    initGame();
+    showScreen('game-view');
+}
+
+// Multiplayer Logic
+function mpContinue() {
+    const name = $('mp-name-input').value.trim();
+    if (!name) { alert("Por favor, digite seu nome."); return; }
+    playerNames[0] = name;
+    initSocket();
+    showScreen('multiplayer-conn-screen');
+}
+
+function initSocket() {
+    if (socket) return;
+    socket = io();
+
+    socket.on('opponentMismatch', () => {
+        // O oponente errou, desvira qualquer carta local que possa estar virada
+        const allCards = grid.children;
+        for (let card of allCards) {
+            if (!card.classList.contains('matched')) {
+                card.classList.remove('flipped');
+            }
+        }
+        flippedCards = [];
+    });
+
+    socket.on('roomCreated', (code) => {
+        currentRoom = code;
+        $('room-code-display').textContent = code;
+        $('lobby-creating').style.display = 'block';
+        $('lobby-searching').style.display = 'none';
+        showScreen('multiplayer-lobby-screen');
+    });
+
+    socket.on('joinError', (msg) => { alert(msg); });
+
+    socket.on('gameStart', (data) => {
+        // Limpa timer se estiver rodando
+        clearInterval(timerInterval);
+        
+        gameMode = 'multi';
+        currentRoom = data.room;
+        playerNames = data.players;
+        myPlayerNumber = data.yourIndex + 1;
+        isPrivateRoom = data.isPrivate;
+        p1NameEl.textContent = playerNames[0];
+        p2NameEl.textContent = playerNames[1];
+        
+        // Limpa completamente o estado
+        matchedPairs = 0;
+        scores = [0, 0];
+        flippedCards = [];
+        canFlip = true;
+        isPenaltyMode = false;
+        penaltyTurn = 1;
+        penaltyResults = [false, false];
+        usedProblems.clear();
+        
+        setupMultiplayerBoard(data.board);
+        currentPlayer = data.starter + 1;
+        isMyTurn = (currentPlayer === myPlayerNumber);
+        
+        updateScoresUI();
+        updateActivePlayer();
+        showScreen('game-view');
+    });
+
+    socket.on('restartRequested', () => {
+        const agree = confirm("O oponente deseja jogar novamente. Aceita?");
+        socket.emit('restartResponse', { room: currentRoom, agree: agree });
+        if (agree) {
+            // Já limpa o estado enquanto espera o servidor
+            resultOverlay.style.display = 'none';
+            modal.style.display = 'none';
+        }
+    });
+
+    socket.on('restartDeclined', () => {
+        alert("O oponente recusou o reinício da partida.");
+    });
+
+    socket.on('gameRestarted', (data) => {
+        // Limpa timer se estiver rodando
+        clearInterval(timerInterval);
+        
+        // Fecha todos os overlays
+        modal.style.display = 'none';
+        resultOverlay.style.display = 'none';
+        
+        // Limpa completamente o estado
+        matchedPairs = 0;
+        scores = [0, 0];
+        flippedCards = [];
+        canFlip = true;
+        isPenaltyMode = false;
+        penaltyTurn = 1;
+        penaltyResults = [false, false];
+        usedProblems.clear();
+        
+        // Configura o novo jogo
+        setupMultiplayerBoard(data.board);
+        
+        if (data.yourIndex !== undefined) {
+            myPlayerNumber = data.yourIndex + 1;
+        }
+        
+        currentPlayer = data.starter + 1;
+        isMyTurn = (currentPlayer === myPlayerNumber);
+        
+        updateScoresUI();
+        updateActivePlayer();
+        showScreen('game-view');
+    });
+
+    socket.on('cardFlipped', (data) => {
+        const card = grid.children[data.index];
+        flipCard(card, true);
+    });
+
+    socket.on('matchUpdate', (data) => {
+        scores = data.scores;
+        matchedPairs = data.matched;
+        updateScoresUI();
+        
+        // Marca as cartas do par como matched
+        if (data.matchIndices && data.matchIndices.length === 2) {
+            data.matchIndices.forEach(idx => {
+                const card = grid.children[idx];
+                if (card && !card.classList.contains('matched')) {
+                    card.classList.add('matched');
+                }
+            });
+        }
+    });
+
+    socket.on('turnSwitched', (data) => {
+        currentPlayer = data.nextPlayer;
+        isMyTurn = (currentPlayer === myPlayerNumber);
+        updateActivePlayer();
+        canFlip = true;
+        flippedCards = [];
+    });
+
+    socket.on('checkEndGame', (data) => {
+        scores = data.scores;
+        if (scores[0] === scores[1]) {
+            socket.emit('startPenalty', { room: currentRoom });
+        } else {
+            showWinner(scores[0] > scores[1] ? 1 : 2);
+        }
+    });
+
+    socket.on('penaltyModeStart', () => {
+        isPenaltyMode = true;
+        showMathQuestion();
+    });
+
+    socket.on('penaltyOutcome', (data) => {
+        const [res1, res2] = data.results;
+        if (res1 && !res2) { modal.style.display = 'none'; showWinner(1); }
+        else if (!res1 && res2) { modal.style.display = 'none'; showWinner(2); }
+        else {
+            feedbackEl.innerHTML = '⚡ Empate nos pênaltis! Nova rodada...';
+            feedbackEl.style.color = '#fdcb6e';
+            setTimeout(showMathQuestion, 2000);
+        }
+    });
+
+    socket.on('opponentDisconnected', () => {
+        alert("Oponente desconectou. Você venceu!");
+        showScreen('initial-screen');
+    });
+}
+
+function mpCreateRoom() { socket.emit('createRoom', { name: playerNames[0] }); }
+function showMpJoinInput() { $('join-error').style.display = 'none'; showScreen('multiplayer-join-screen'); }
+function mpJoinRoom() {
+    const code = $('room-code-input').value.trim();
+    if (code.length !== 6) return;
+    socket.emit('joinRoom', { code, name: playerNames[0] });
+}
+function mpQuickMatch() {
+    $('lobby-creating').style.display = 'none';
+    $('lobby-searching').style.display = 'block';
+    showScreen('multiplayer-lobby-screen');
+    socket.emit('quickMatch', { name: playerNames[0] });
+}
+function mpCancel() { socket.emit('cancelSearch'); showScreen('multiplayer-conn-screen'); }
+
+function setupMultiplayerBoard(boardData) {
+    // Limpa completamente o grid e reseta variáveis relacionadas
+    grid.innerHTML = '';
+    flippedCards = [];
+    canFlip = true;
+    
+    const fragment = document.createDocumentFragment();
+    boardData.forEach((emoji, i) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.emoji = emoji;
+        card.dataset.index = i;
+        card.innerHTML = '<div class="card-face card-back"></div><div class="card-face card-front">' + emoji + '</div>';
+        card.addEventListener('click', () => {
+            if (gameMode === 'multi' && !isMyTurn) return;
+            flipCard(card);
+        });
+        fragment.appendChild(card);
+    });
+    grid.appendChild(fragment);
+}
+
+// Confetti
+function createConfetti() {
+    const canvas = document.createElement('canvas');
+    canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1001;';
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const particles = [];
+    const emojisConfetti = ['🎉', '🎊', '✨', '💫', '⭐', '🌟', '🏆'];
+    for (let i = 0; i < 50; i++) {
+        particles.push({
+            x: Math.random() * canvas.width, y: -20,
+            emoji: emojisConfetti[Math.floor(Math.random() * emojisConfetti.length)],
+            speed: Math.random() * 3 + 2, rotation: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 5, size: Math.random() * 20 + 15
+        });
+    }
+    let frame = 0;
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.y += p.speed; p.rotation += p.rotSpeed;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rotation * Math.PI / 180);
+            ctx.font = `${p.size}px Arial`; ctx.fillText(p.emoji, 0, 0); ctx.restore();
+        });
+        if (frame++ < 180 && particles.some(p => p.y < canvas.height + 50)) requestAnimationFrame(animate);
+        else canvas.remove();
+    }
+    requestAnimationFrame(animate);
+}
+
+function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+async function loadProblems() {
+    try {
+        const res = await fetch('banco-problemas.json');
+        problems = await res.json();
+    } catch (e) {
+        console.error("Erro ao carregar problemas:", e);
+        problems = [{nivel:1,enunciado:"Quanto é 2 + 2?",alternativas:["3","4","5","6"],respostaCorreta:1}];
+    }
+}
+
+function initGame() {
+    scores = [0, 0]; currentPlayer = 1; matchedPairs = 0; flippedCards = [];
+    usedProblems.clear(); canFlip = true; isPenaltyMode = false; aiMemory.clear();
+    updateScoresUI(); updateActivePlayer();
+    resultOverlay.style.display = 'none'; modal.style.display = 'none';
+    grid.innerHTML = '';
+    const gameEmojis = shuffle([...emojis, ...emojis]);
+    const fragment = document.createDocumentFragment();
+    gameEmojis.forEach((emoji, i) => {
+        const card = document.createElement('div');
+        card.className = 'card'; card.dataset.emoji = emoji; card.dataset.index = i;
+        card.innerHTML = '<div class="card-face card-back"></div><div class="card-face card-front">' + emoji + '</div>';
+        card.addEventListener('click', () => {
+            if (gameMode === 'multi' && !isMyTurn) return;
+            if (gameMode === 'single' && currentPlayer === 2) return;
+            flipCard(card);
+        });
+        fragment.appendChild(card);
+    });
+    grid.appendChild(fragment);
+}
+
+function updateScoresUI() {
+    p1Score.textContent = scores[0]; p2Score.textContent = scores[1];
+    p1Change.textContent = p1Change.className = 'score-change';
+    p2Change.textContent = p2Change.className = 'score-change';
+}
+
+function handleReset() {
+    if (gameMode === 'multi') {
+        // Fecha o resultOverlay se estiver aberto
+        resultOverlay.style.display = 'none';
+        modal.style.display = 'none';
+        
+        if (!isPrivateRoom) {
+            // Partida rápida: volta direto para a tela inicial
+            showScreen('initial-screen');
+            if (socket) {
+                socket.disconnect();
+                socket = null;
+            }
+        } else if (isPrivateRoom) {
+            // Sala privada: solicita reinício ao oponente
+            socket.emit('requestRestart', { room: currentRoom });
+        }
+    } else {
+        initGame();
+    }
+}
+
+function flipCard(card, remote = false) {
+    if (!remote && (!canFlip || card.classList.contains('flipped') || card.classList.contains('matched') || flippedCards.length >= 2)) return;
+    if (remote && (card.classList.contains('flipped') || card.classList.contains('matched'))) return;
+
+    if (gameMode === 'multi' && !remote && isMyTurn) {
+        socket.emit('flipCard', { index: card.dataset.index, room: currentRoom });
+    }
+
+    card.classList.add('flipped');
+
+    // Apenas viradas locais participam da lógica de jogo
+    if (!remote) {
+        flippedCards.push(card);
+        if (gameMode === 'single') {
+            aiMemory.set(parseInt(card.dataset.index), card.dataset.emoji);
+        }
+        if (flippedCards.length === 2) {
+            canFlip = false;
+            setTimeout(checkMatch, 600);
+        }
+    }
+}
+
+function checkMatch() {
+    const [c1, c2] = flippedCards;
+    if (c1.dataset.emoji === c2.dataset.emoji) {
+        // ACERTOU
+        c1.classList.add('matched'); 
+        c2.classList.add('matched');
+        
+        if (gameMode === 'multi' && isMyTurn) {
+            socket.emit('matchSync', { 
+                room: currentRoom, 
+                scores, 
+                matched: matchedPairs,
+                matchIndices: [parseInt(c1.dataset.index), parseInt(c2.dataset.index)]  // ← adicionado
+            });
+        }
+
+        if (gameMode === 'single') {
+            aiMemory.delete(parseInt(c1.dataset.index)); 
+            aiMemory.delete(parseInt(c2.dataset.index));
+        }
+        
+        const prev = scores[currentPlayer - 1];
+        scores[currentPlayer - 1] += 2; 
+        matchedPairs++;
+        updateScoresWithAnimation(currentPlayer, prev);
+        flippedCards = [];
+        
+        if (gameMode === 'multi' && isMyTurn) {
+            socket.emit('matchSync', { 
+                room: currentRoom, 
+                scores, 
+                matched: matchedPairs 
+            });
+        }
+        
+        if (matchedPairs === 8) { 
+            if (gameMode !== 'multi') endGame();
+        } else { 
+            canFlip = true; 
+            if (gameMode === 'single' && currentPlayer === 2) {
+                setTimeout(aiTurn, 1000); 
+            }
+        }
+    } else {
+        // ERROU
+        if (gameMode === 'multi') {
+            socket.emit('mismatch', { room: currentRoom });
+            if (isMyTurn) {
+                showMathQuestion();
+            } else {
+                // Se não é meu turno, só espera o oponente
+                // As cartas serão desviradas quando o turno voltar
+                flippedCards = [];
+                canFlip = false;
+            }
+        } else {
+            showMathQuestion();
+        }
+    }
+}
+
+function aiTurn() {
+    if (currentPlayer !== 2 || !canFlip) return;
+    const memChance = difficulty === 'easy' ? 0.3 : difficulty === 'medium' ? 0.6 : 0.9;
+    const actualMemory = new Map();
+    aiMemory.forEach((emoji, idx) => { if (Math.random() < memChance) actualMemory.set(idx, emoji); });
+    let knownPair = null;
+    const emojiToIndices = {};
+    actualMemory.forEach((emoji, idx) => { if (!emojiToIndices[emoji]) emojiToIndices[emoji] = []; emojiToIndices[emoji].push(idx); });
+    for (const emoji in emojiToIndices) { if (emojiToIndices[emoji].length >= 2) { knownPair = emojiToIndices[emoji].slice(0, 2); break; } }
+    let firstCard, secondCard;
+    if (knownPair) { firstCard = grid.children[knownPair[0]]; secondCard = grid.children[knownPair[1]]; }
+    else {
+        const available = Array.from(grid.children).filter(c => !c.classList.contains('matched') && !c.classList.contains('flipped'));
+        firstCard = available[Math.floor(Math.random() * available.length)];
+        let knownSecondIdx = -1;
+        actualMemory.forEach((emoji, idx) => { if (emoji === firstCard.dataset.emoji && idx !== parseInt(firstCard.dataset.index)) knownSecondIdx = idx; });
+        if (knownSecondIdx !== -1) secondCard = grid.children[knownSecondIdx];
+        else { const stillAvailable = available.filter(c => c !== firstCard); secondCard = stillAvailable[Math.floor(Math.random() * stillAvailable.length)]; }
+    }
+    setTimeout(() => { flipCard(firstCard); setTimeout(() => flipCard(secondCard), 1000); }, 1000);
+}
+
+function updateScoresWithAnimation(player, prev) {
+    const scoreEl = player === 1 ? p1Score : p2Score;
+    const changeEl = player === 1 ? p1Change : p2Change;
+    const diff = scores[player - 1] - prev;
+    scoreEl.textContent = scores[player - 1];
+    scoreEl.classList.add('score-pop');
+    setTimeout(() => scoreEl.classList.remove('score-pop'), 500);
+    if (diff !== 0) {
+        changeEl.textContent = diff > 0 ? '+' + diff : diff;
+        changeEl.className = 'score-change ' + (diff > 0 ? 'show-plus' : 'show-minus');
+        setTimeout(() => { changeEl.textContent = ''; changeEl.className = 'score-change'; }, 1500);
+    }
+}
+
+function updateActivePlayer() {
+    p1Card.classList.toggle('active', currentPlayer === 1);
+    p2Card.classList.toggle('active', currentPlayer === 2);
+}
+
+function switchTurn() {
+    currentPlayer = currentPlayer === 1 ? 2 : 1;
+    
+    if (gameMode === 'multi') {
+        isMyTurn = (currentPlayer === myPlayerNumber);
+        // Sempre emite o evento, independente de quem é o turno
+        socket.emit('switchTurn', { 
+            room: currentRoom, 
+            nextPlayer: currentPlayer 
+        });
+    }
+    
+    updateActivePlayer();
+}
+
+function getLevel() { const p = matchedPairs / 8; return p <= 0.33 ? 1 : p <= 0.66 ? 2 : 3; }
+function getTimeLimit(level) { return isPenaltyMode ? 10 : level === 1 ? 20 : level === 2 ? 15 : 12; }
+
+function showMathQuestion() {
+    if (gameMode === 'single' && currentPlayer === 2) { aiAnswer(); return; }
+    const level = isPenaltyMode ? 3 : getLevel();
+    let pool = problems.filter(p => p.nivel === level && !usedProblems.has(p.enunciado));
+    if (!pool.length) pool = problems.filter(p => p.nivel === level);
+    const q = pool[Math.floor(Math.random() * pool.length)];
+    usedProblems.add(q.enunciado);
+    renderQuestion(q);
+}
+
+function aiAnswer() {
+    const level = getLevel();
+    const chances = { easy: [0.5, 0.4, 0.3], medium: [0.7, 0.6, 0.45], hard: [0.85, 0.75, 0.6] };
+    const hitChance = chances[difficulty][level - 1];
+    const isCorrect = Math.random() < hitChance;
+    setTimeout(() => {
+        if (!isCorrect) { const prev = scores[currentPlayer - 1]; scores[currentPlayer - 1] -= 1; updateScoresWithAnimation(currentPlayer, prev); }
+        flippedCards.forEach(c => c.classList.remove('flipped')); flippedCards = [];
+        switchTurn(); canFlip = true;
+    }, 1500);
+}
+
+function renderQuestion(q) {
+    feedbackEl.textContent = ''; nextBtn.style.display = 'none'; optionsEl.style.pointerEvents = 'auto'; timerBar.classList.remove('warning');
+    instructionEl.style.display = (isPenaltyMode && gameMode !== 'multi') ? 'block' : 'none';
+    if (isPenaltyMode && gameMode !== 'multi') instructionEl.textContent = '⚽ Vez do Jogador ' + penaltyTurn;
+    questionEl.textContent = q.enunciado; optionsEl.innerHTML = '';
+    q.alternativas.forEach((alt, i) => {
+        const btn = document.createElement('button'); btn.className = 'option-btn'; btn.textContent = alt;
+        btn.onclick = () => handleAnswer(i, q.respostaCorreta); optionsEl.appendChild(btn);
+    });
+    modal.style.display = 'flex';
+    const timeLimit = getTimeLimit(q.nivel); let timeLeft = timeLimit; timerBar.style.width = '100%'; clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+        timeLeft -= 0.1; timerBar.style.width = Math.max(0, (timeLeft / timeLimit) * 100) + '%';
+        if (timeLeft <= 3) timerBar.classList.add('warning');
+        if (timeLeft <= 0) { clearInterval(timerInterval); handleAnswer(-1, q.respostaCorreta); }
+    }, 100);
+}
+
+function handleAnswer(selected, correct) {
+    clearInterval(timerInterval); 
+    optionsEl.style.pointerEvents = 'none';
+    const btns = optionsEl.children; 
+    const isCorrect = selected === correct;
+    
+    if (selected !== -1) {
+        btns[selected].classList.add(isCorrect ? 'correct' : 'wrong');
+    }
+    btns[correct].classList.add('correct');
+
+    if (gameMode === 'multi' && isPenaltyMode) {
+        socket.emit('submitPenalty', { room: currentRoom, correct: isCorrect });
+        feedbackEl.innerHTML = 'Aguardando oponente...';
+        return;
+    }
+
+    if (isPenaltyMode) {
+        penaltyResults[penaltyTurn - 1] = isCorrect;
+        feedbackEl.innerHTML = isCorrect ? '✅ Acertou!' : '❌ Errou!';
+        feedbackEl.style.color = isCorrect ? '#00b894' : '#e17055';
+        setTimeout(() => { 
+            if (penaltyTurn === 1) preparePenaltyTurn2(); 
+            else checkPenaltyEnd(); 
+        }, 1500);
+        return;
+    }
+    
+    if (!isCorrect) {
+        const prev = scores[currentPlayer - 1]; 
+        scores[currentPlayer - 1] -= 1;
+        updateScoresWithAnimation(currentPlayer, prev);
+        feedbackEl.innerHTML = '❌ Errou! -1 ponto'; 
+        feedbackEl.style.color = '#e17055';
+    } else { 
+        feedbackEl.innerHTML = '✅ Acertou! Pontuação mantida.'; 
+        feedbackEl.style.color = '#00b894'; 
+    }
+    
+    setTimeout(() => {
+        modal.style.display = 'none'; 
+        
+        // Desvira as cartas localmente
+        flippedCards.forEach(c => c.classList.remove('flipped'));
+        flippedCards = []; 
+        
+        if (gameMode === 'multi') {
+            // Atualiza scores no servidor
+            socket.emit('matchSync', { 
+                room: currentRoom, 
+                scores, 
+                matched: matchedPairs 
+            });
+            
+            // Troca o turno
+            const nextPlayer = currentPlayer === 1 ? 2 : 1;
+            socket.emit('switchTurn', { 
+                room: currentRoom, 
+                nextPlayer: nextPlayer 
+            });
+            
+            currentPlayer = nextPlayer;
+            isMyTurn = (currentPlayer === myPlayerNumber);
+            updateActivePlayer();
+        } else {
+            switchTurn(); 
+        }
+        
+        canFlip = true;
+        if (gameMode === 'single' && currentPlayer === 2) {
+            setTimeout(aiTurn, 1000);
+        }
+    }, 2000);
+}
+
+function endGame() { if (scores[0] === scores[1]) startPenaltyMode(); else showWinner(scores[0] > scores[1] ? 1 : 2); }
+function showWinner(winner) {
+    createConfetti();
+    $('winner-text').textContent = playerNames[winner - 1] + ' Venceu!';
+    $('final-scores').textContent = 'Placar Final: ' + scores[0] + ' x ' + scores[1];
+    
+    // Mostra o botão Jogar Novamente para todos no multiplayer
+    const restartBtn = resultOverlay.querySelector('.btn-reset');
+    if (gameMode === 'multi') {
+        restartBtn.style.display = 'block';
+    } else {
+        restartBtn.style.display = 'block';
+    }
+    
+    resultOverlay.style.display = 'flex';
+}
+function startPenaltyMode() { isPenaltyMode = true; penaltyTurn = 1; penaltyResults = [false, false]; showMathQuestion(); }
+function preparePenaltyTurn2() {
+    questionEl.textContent = 'Preparado, ' + playerNames[1] + '?'; optionsEl.innerHTML = ''; timerBar.style.width = '0%';
+    timerBar.classList.remove('warning'); feedbackEl.textContent = ''; instructionEl.style.display = 'none';
+    nextBtn.style.display = 'block'; nextBtn.onclick = () => { penaltyTurn = 2; showMathQuestion(); };
+}
+function checkPenaltyEnd() {
+    const [p1, p2] = penaltyResults;
+    if (p1 && !p2) { modal.style.display = 'none'; showWinner(1); }
+    else if (!p1 && p2) { modal.style.display = 'none'; showWinner(2); }
+    else {
+        feedbackEl.innerHTML = '⚡ Empate nos pênaltis! Nova rodada...'; feedbackEl.style.color = '#fdcb6e';
+        setTimeout(() => { penaltyTurn = 1; penaltyResults = [false, false]; showMathQuestion(); }, 2000);
+    }
+}
+loadProblems();
+showScreen('initial-screen');
+</file>
+
+<file path="server.js">
+const express = require('express');
+const http = require('http');
+const { Server } = require('socket.io');
+const path = require('path');
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server);
+
+app.use(express.static(path.join(__dirname, '/')));
+
+const rooms = new Map(); // code -> { players: [{id, name}], board: [], currentPlayer: 0, scores: [0,0], matched: 0, penaltyResults: {}, isPrivate: boolean }
+const quickMatchQueue = [];
+
+function generateRoomCode() {
+    return Math.floor(100000 + Math.random() * 900000).toString();
+}
+
+function createBoard() {
+    const emojis = ['🍎', '🍊', '🍋', '🍇', '🍓', '🍒', '🥝', '🍌'];
+    const board = [...emojis, ...emojis];
+    for (let i = board.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [board[i], board[j]] = [board[j], board[i]];
+    }
+    return board;
+}
+
+function restartRoom(io, rooms, code) {
+    const room = rooms.get(code);
+    if (room) {
+        room.board = createBoard();
+        room.scores = [0, 0];
+        room.matched = 0;
+        room.currentPlayer = 0;
+        room.penaltyResults = {};
+        
+        // Emite para cada jogador com seu índice correto
+        room.players.forEach((player, index) => {
+            io.to(player.id).emit('gameRestarted', {
+                board: room.board,
+                starter: 0,
+                yourIndex: index  // ← ADICIONE ISTO
+            });
+        });
+    }
+}
+
+io.on('connection', (socket) => {
+    console.log('User connected:', socket.id);
+
+    socket.on('mismatch', (data) => {
+        // Notifica o oponente que houve um erro
+        // para que ele saiba que as cartas serão resetadas
+        socket.to(data.room).emit('opponentMismatch');
+    });
+
+    socket.on('createRoom', (data) => {
+        const code = generateRoomCode();
+        rooms.set(code, {
+            players: [{ id: socket.id, name: data.name }],
+            board: createBoard(),
+            currentPlayer: 0,
+            scores: [0, 0],
+            matched: 0,
+            penaltyResults: {},
+            isPrivate: true
+        });
+        socket.join(code);
+        socket.emit('roomCreated', code);
+    });
+
+    socket.on('joinRoom', (data) => {
+        const room = rooms.get(data.code);
+        if (room && room.players.length === 1) {
+            room.players.push({ id: socket.id, name: data.name });
+            socket.join(data.code);
+            
+            const players = room.players.map(p => p.name);
+            io.to(data.code).emit('gameStart', {
+                room: data.code,
+                players: players,
+                board: room.board,
+                starter: 0,
+                yourIndex: 1, // For the one joining
+                isPrivate: true
+            });
+            // Also notify the creator
+            room.players[0].id && io.to(room.players[0].id).emit('gameStart', {
+                room: data.code,
+                players: players,
+                board: room.board,
+                starter: 0,
+                yourIndex: 0,
+                isPrivate: true
+            });
+        } else {
+            socket.emit('joinError', 'Sala não encontrada ou cheia.');
+        }
+    });
+
+    socket.on('quickMatch', (data) => {
+        if (quickMatchQueue.length > 0) {
+            const opponent = quickMatchQueue.shift();
+            const code = generateRoomCode();
+            rooms.set(code, {
+                players: [opponent, { id: socket.id, name: data.name }],
+                board: createBoard(),
+                currentPlayer: 0,
+                scores: [0, 0],
+                matched: 0,
+                penaltyResults: {},
+                isPrivate: false
+            });
+            
+            // Ambos entram na sala Socket.IO
+            socket.join(code);
+            const opponentSocket = io.sockets.sockets.get(opponent.id);
+            if (opponentSocket) {
+                opponentSocket.join(code);
+            }
+            
+            const players = [opponent.name, data.name];
+            
+            // Envia o evento gameStart para cada um com o yourIndex correto
+            io.to(socket.id).emit('gameStart', {
+                room: code,
+                players: players,
+                board: rooms.get(code).board,
+                starter: 0,
+                yourIndex: 1,      // jogador que entrou na fila agora (segundo jogador)
+                isPrivate: false
+            });
+            
+            io.to(opponent.id).emit('gameStart', {
+                room: code,
+                players: players,
+                board: rooms.get(code).board,
+                starter: 0,
+                yourIndex: 0,      // jogador que já estava na fila (primeiro jogador)
+                isPrivate: false
+            });
+        } else {
+            quickMatchQueue.push({ id: socket.id, name: data.name });
+        }
+    });
+
+    socket.on('cancelSearch', () => {
+        const idx = quickMatchQueue.findIndex(p => p.id === socket.id);
+        if (idx !== -1) quickMatchQueue.splice(idx, 1);
+    });
+
+    socket.on('flipCard', (data) => {
+        socket.to(data.room).emit('cardFlipped', { index: data.index, player: socket.id });
+    });
+
+    socket.on('matchSync', (data) => {
+        const room = rooms.get(data.room);
+        if (room) {
+            room.scores = data.scores;
+            room.matched = data.matched;
+            socket.to(data.room).emit('matchUpdate', { 
+                scores: room.scores, 
+                matched: room.matched,
+                matchIndices: data.matchIndices  // ← repassa os índices
+            });
+            
+            if (room.matched === 8) {
+                io.to(data.room).emit('checkEndGame', { scores: room.scores });
+            }
+        }
+    });
+
+    socket.on('switchTurn', (data) => {
+        socket.to(data.room).emit('turnSwitched', { nextPlayer: data.nextPlayer });
+    });
+
+    socket.on('startPenalty', (data) => {
+        io.to(data.room).emit('penaltyModeStart');
+    });
+
+    socket.on('submitPenalty', (data) => {
+        const room = rooms.get(data.room);
+        if (room) {
+            room.penaltyResults[socket.id] = data.correct;
+            const playerIds = room.players.map(p => p.id);
+            if (Object.keys(room.penaltyResults).length === 2) {
+                const results = playerIds.map(id => room.penaltyResults[id]);
+                io.to(data.room).emit('penaltyOutcome', { results });
+                room.penaltyResults = {}; // Reset for next round if tie
+            }
+        }
+    });
+
+    socket.on('requestRestart', (data) => {
+        console.log(`Reinício solicitado na sala ${data.room} por ${socket.id}`);
+        const room = rooms.get(data.room);
+        if (room && room.isPrivate) {
+            // Notifica o outro jogador (não quem pediu)
+            const otherPlayer = room.players.find(p => p.id !== socket.id);
+            if (otherPlayer) {
+                io.to(otherPlayer.id).emit('restartRequested');
+            }
+        }
+    });
+
+    socket.on('restartResponse', (data) => {
+        console.log(`Resposta de reinício na sala ${data.room}: ${data.agree}`);
+        const room = rooms.get(data.room);
+        if (room && room.isPrivate) {
+            if (data.agree) {
+                restartRoom(io, rooms, data.room);
+            } else {
+                // Notifica quem pediu o reinício que foi recusado
+                const otherPlayer = room.players.find(p => p.id !== socket.id);
+                if (otherPlayer) {
+                    io.to(otherPlayer.id).emit('restartDeclined');
+                }
+            }
+        }
+    });
+
+    socket.on('hostRestart', (data) => {
+        const room = rooms.get(data.room);
+        if (room && room.players[0].id === socket.id) {
+            restartRoom(io, rooms, data.room);
+        }
+    });
+
+    socket.on('disconnect', () => {
+        console.log('User disconnected:', socket.id);
+        // Clean up rooms
+        rooms.forEach((room, code) => {
+            if (room.players.some(p => p.id === socket.id)) {
+                socket.to(code).emit('opponentDisconnected');
+                rooms.delete(code);
+            }
+        });
+        // Clean up queue
+        const idx = quickMatchQueue.findIndex(p => p.id === socket.id);
+        if (idx !== -1) quickMatchQueue.splice(idx, 1);
+    });
+});
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
+</file>
+
+<file path="style.css">
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #0f0f23;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px 20px;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background: 
+        radial-gradient(2px 2px at 20% 30%, #fff3, transparent),
+        radial-gradient(2px 2px at 40% 70%, #fff2, transparent),
+        radial-gradient(1px 1px at 60% 20%, #fff4, transparent),
+        radial-gradient(2px 2px at 80% 50%, #fff3, transparent),
+        radial-gradient(1px 1px at 10% 80%, #fff2, transparent),
+        radial-gradient(2px 2px at 90% 10%, #fff3, transparent),
+        radial-gradient(1px 1px at 30% 60%, #fff4, transparent),
+        radial-gradient(2px 2px at 70% 40%, #fff2, transparent);
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+.main-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 600px;
+    min-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+}
+
+.title-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    background: linear-gradient(135deg, #6c5ce7, #e84393, #fdcb6e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 2px;
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(108, 92, 231, 0.4)); }
+    50% { filter: drop-shadow(0 0 35px rgba(232, 67, 147, 0.6)); }
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* Screen Transitions */
+.screen {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.screen.active {
+    display: block;
+    flex: 1;
+}
+
+#initial-screen.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Menu Styles */
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.setup-container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 25px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #6c5ce7;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.difficulty-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.diff-btn {
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s;
+}
+
+.diff-btn.selected {
+    background: #6c5ce7;
+    border-color: #6c5ce7;
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+}
+
+/* Game Styles */
+.scoreboard {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.player-card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.player-card.active {
+    transform: translateY(-5px) scale(1.03);
+}
+
+#p1-card.active {
+    border-color: #6c5ce7;
+    box-shadow: 0 15px 40px rgba(108, 92, 231, 0.6);
+}
+
+#p2-card.active {
+    border-color: #e84393;
+    box-shadow: 0 15px 40px rgba(232, 67, 147, 0.6);
+}
+
+.player-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: transform 0.4s ease;
+}
+
+.player-card.active .player-avatar {
+    transform: scale(1.2);
+}
+
+#p1-card .player-avatar {
+    background: linear-gradient(135deg, #6c5ce7, #5b4cdb);
+    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.5);
+}
+
+#p2-card .player-avatar {
+    background: linear-gradient(135deg, #e84393, #d63384);
+    box-shadow: 0 8px 25px rgba(232, 67, 147, 0.5);
+}
+
+.player-name {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.player-score-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.score {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.score-pop {
+    animation: scorePop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes scorePop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); color: #fdcb6e; }
+    100% { transform: scale(1); }
+}
+
+.score-change {
+    font-size: 0.8rem;
+    font-weight: 700;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.score-change.show-plus {
+    opacity: 1;
+    color: #00b894;
+    animation: floatPlus 1s ease forwards;
+}
+
+.score-change.show-minus {
+    opacity: 1;
+    color: #e17055;
+    animation: floatMinus 1s ease forwards;
+}
+
+@keyframes floatPlus {
+    to { transform: translateY(-20px); opacity: 0; }
+}
+
+@keyframes floatMinus {
+    to { transform: translateY(20px); opacity: 0; }
+}
+
+.vs-divider {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.vs-badge {
+    background: #0f0f23;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.9rem;
+    color: #fdcb6e;
+}
+
+.game-container {
+    margin-bottom: 15px;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.board-wrapper {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 25px;
+    padding: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    aspect-ratio: 1;
+}
+
+.card {
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    aspect-ratio: 1;
+    border-radius: 16px;
+}
+
+.card:hover:not(.flipped):not(.matched) {
+    transform: translateY(-3px);
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    pointer-events: none;
+    animation: matchGlow 0.6s ease;
+}
+
+@keyframes matchGlow {
+    from { box-shadow: 0 0 0 0 rgba(0, 184, 148, 0.8); }
+    to { box-shadow: 0 0 0 20px rgba(0, 184, 148, 0); }
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    border-radius: 16px;
+}
+
+.card-front {
+    background: linear-gradient(145deg, #fff, #f0f0f0);
+    transform: rotateY(180deg);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card-back {
+    background: linear-gradient(135deg, #2d1b69, #1a1a4e);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-back::after {
+    content: "✦";
+    font-size: 1.8rem;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.controls {
+    text-align: center;
+    margin-top: 5px;
+}
+
+.btn {
+    padding: 14px 35px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6c5ce7, #5b4cdb);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(108, 92, 231, 0.6);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #e84393, #d63384);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(232, 67, 147, 0.4);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(232, 67, 147, 0.6);
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, #fdcb6e, #f39c12);
+    color: #1a1a2e;
+    box-shadow: 0 10px 30px rgba(253, 203, 110, 0.4);
+}
+
+.btn-accent:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(253, 203, 110, 0.6);
+}
+
+.btn-reset {
+    margin: 0 auto 10px auto;
+    display: block;
+    background: linear-gradient(135deg, #6c5ce7, #5b4cdb);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+.btn-outline:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #1a1a2e, #16213e);
+    padding: 35px 30px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.penalty-instruction {
+    display: none;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    color: #fdcb6e;
+    margin-bottom: 15px;
+}
+
+.timer-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.timer-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #00b894, #f39c12, #e17055);
+    width: 100%;
+    border-radius: 10px;
+    transition: width 0.1s linear;
+}
+
+.timer-bar.warning {
+    background: #e17055 !important;
+    animation: pulse 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.6; }
+}
+
+.question-text {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.option-btn {
+    padding: 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.option-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.option-btn.correct {
+    background: #00b894;
+    border-color: #00b894;
+}
+
+.option-btn.wrong {
+    background: #e17055;
+    border-color: #e17055;
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+.feedback {
+    margin-top: 20px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-modal {
+    padding: 12px 30px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 20px auto 0;
+    background: #fdcb6e;
+    color: #1a1a2e;
+    transition: all 0.3s;
+    display: none;
+}
+
+.btn-modal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(253, 203, 110, 0.4);
+}
+
+.winner-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #fdcb6e, #e84393);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.trophy-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 15px;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+.final-scores {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 25px;
+}
+
+/* Multiplayer specific */
+.room-code-display {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    letter-spacing: 10px;
+    color: #fdcb6e;
+    margin: 20px 0;
+}
+
+.waiting-anim::after {
+    content: '...';
+    animation: dots 1.5s infinite;
+}
+
+@keyframes dots {
+    0%, 20% { content: ''; }
+    40% { content: '.'; }
+    60% { content: '..'; }
+    80%, 100% { content: '...'; }
+}
+
+@media (max-width: 480px) {
+    body { padding: 8px 12px; }
+    .title { font-size: 1.6rem; }
+    .subtitle { font-size: 0.7rem; letter-spacing: 2px; }
+    .grid { gap: 6px; }
+    .card-face { font-size: 1.8rem; }
+    .card-back::after { font-size: 1.1rem; }
+    .options-grid { grid-template-columns: 1fr; }
+    .player-card { padding: 10px 8px; }
+    .score { font-size: 1.6rem; }
+    .player-avatar { width: 32px; height: 32px; font-size: 1.1rem; margin-bottom: 5px; }
+    .player-name { font-size: 0.8rem; }
+    .modal-content { padding: 20px 15px; }
+    .question-text { font-size: 1.2rem; }
+    .winner-text { font-size: 1.4rem; }
+    .board-wrapper { padding: 8px; }
+    .game-container { margin-bottom: 10px; }
+    .btn { padding: 10px 25px; font-size: 0.9rem; }
+    .difficulty-selector { grid-template-columns: 1fr; }
+}
+</file>
+
+</files>
